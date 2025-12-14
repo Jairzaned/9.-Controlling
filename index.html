@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Controlling Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .active-tab { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+        .calc-input { @apply w-full p-2 border rounded mt-1 focus:ring-2 focus:ring-blue-500 focus:outline-none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-white p-4 border-b flex justify-between items-center shadow-sm z-20">
+        <h1 class="font-bold text-lg text-blue-800">Controlling</h1>
+        <button onclick="toggleSidebar()" class="p-2">
+            <i data-lucide="menu"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="bg-white w-64 border-r flex-shrink-0 hidden md:flex flex-col h-full absolute md:relative z-10 shadow-lg md:shadow-none transition-transform duration-300">
+        <div class="p-6 border-b">
+            <h1 class="font-bold text-2xl text-blue-900 flex items-center gap-2">
+                <i data-lucide="activity" class="text-blue-600"></i> Controlling
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">Management Functions</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2">
+            <button onclick="showSection('intro')" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-3 text-sm font-medium text-slate-600" id="nav-intro">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Overview & Definition
+            </button>
+            <button onclick="showSection('process')" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-3 text-sm font-medium text-slate-600" id="nav-process">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> The Control Process
+            </button>
+            <button onclick="showSection('types')" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-3 text-sm font-medium text-slate-600" id="nav-types">
+                <i data-lucide="layers" class="w-4 h-4"></i> Types of Control
+            </button>
+            <button onclick="showSection('systems')" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-3 text-sm font-medium text-slate-600" id="nav-systems">
+                <i data-lucide="settings" class="w-4 h-4"></i> Control Systems
+            </button>
+            <button onclick="showSection('financial')" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-3 text-sm font-medium text-slate-600" id="nav-financial">
+                <i data-lucide="calculator" class="w-4 h-4"></i> Financial Ratios
+            </button>
+            <button onclick="showSection('problems')" class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center gap-3 text-sm font-medium text-slate-600" id="nav-problems">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i> Identifying Problems
+            </button>
+        </nav>
+        <div class="p-4 border-t bg-slate-50">
+            <div class="bg-blue-100 p-3 rounded text-blue-800 text-xs">
+                <p class="font-bold">Interactive Module</p>
+                <p>Based on "9. Controlling.pdf"</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 relative" id="main-content">
+        
+        <!-- INTRO SECTION -->
+        <section id="intro" class="content-section max-w-4xl mx-auto space-y-6">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">What is Controlling?</h2>
+                <p class="text-lg text-slate-600 mt-2">The final link in the functional chain of management.</p>
+            </header>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-xl font-semibold mb-4 flex items-center gap-2"><i data-lucide="info" class="text-blue-500"></i> Definition</h3>
+                <blockquote class="border-l-4 border-blue-500 pl-4 italic text-slate-700 bg-slate-50 p-4 rounded-r">
+                    "The process of ascertaining whether organizational objectives have been achieved; if not, why not; and determining what activities should then be taken to achieve objectives better in the future."
+                </blockquote>
+                <p class="mt-4 text-slate-600">Controlling ensures that the plans set during the planning phase are actually being carried out effectively.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <h3 class="font-semibold text-lg mb-3 flex items-center gap-2 text-green-700">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i> Importance
+                    </h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start gap-2"><span class="bg-green-100 text-green-700 rounded-full p-1 text-xs mt-1"><i data-lucide="shield" class="w-3 h-3"></i></span> Prevents mistakes and reduces waste.</li>
+                        <li class="flex items-start gap-2"><span class="bg-green-100 text-green-700 rounded-full p-1 text-xs mt-1"><i data-lucide="clock" class="w-3 h-3"></i></span> Keeps projects on budget and schedule.</li>
+                        <li class="flex items-start gap-2"><span class="bg-green-100 text-green-700 rounded-full p-1 text-xs mt-1"><i data-lucide="award" class="w-3 h-3"></i></span> Maintains quality and safety standards.</li>
+                    </ul>
+                </div>
+                <div class="bg-blue-600 p-6 rounded-xl shadow-sm text-white flex flex-col justify-center items-center text-center">
+                    <i data-lucide="refresh-ccw" class="w-16 h-16 mb-4 opacity-80"></i>
+                    <h3 class="font-bold text-xl mb-2">Cycle Completion</h3>
+                    <p class="text-blue-100">Controlling completes the cycle of management functions, linking back to Planning.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section id="process" class="content-section max-w-4xl mx-auto hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">The Control Process</h2>
+                <p class="text-slate-600 mt-2">A four-step cycle to ensure objectives are met.</p>
+            </header>
+
+            <!-- Interactive Stepper -->
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-10 relative">
+                    <!-- Progress Line -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -z-0"></div>
+                    
+                    <!-- Steps -->
+                    <button onclick="setProcessStep(1)" class="process-step relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div id="step-dot-1" class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold shadow transition-all transform group-hover:scale-110 ring-4 ring-white">1</div>
+                        <span class="mt-2 text-xs font-bold text-slate-600 bg-white px-2">Establish</span>
+                    </button>
+                    <button onclick="setProcessStep(2)" class="process-step relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div id="step-dot-2" class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold shadow transition-all transform group-hover:scale-110 ring-4 ring-white">2</div>
+                        <span class="mt-2 text-xs font-bold text-slate-600 bg-white px-2">Measure</span>
+                    </button>
+                    <button onclick="setProcessStep(3)" class="process-step relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div id="step-dot-3" class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold shadow transition-all transform group-hover:scale-110 ring-4 ring-white">3</div>
+                        <span class="mt-2 text-xs font-bold text-slate-600 bg-white px-2">Compare</span>
+                    </button>
+                    <button onclick="setProcessStep(4)" class="process-step relative z-10 flex flex-col items-center group focus:outline-none">
+                        <div id="step-dot-4" class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold shadow transition-all transform group-hover:scale-110 ring-4 ring-white">4</div>
+                        <span class="mt-2 text-xs font-bold text-slate-600 bg-white px-2">Action</span>
+                    </button>
+                </div>
+
+                <!-- Step Content -->
+                <div id="step-content" class="bg-slate-50 p-6 rounded-lg border border-slate-200 min-h-[200px] transition-all duration-300">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-yellow-800 text-sm flex gap-3">
+                <i data-lucide="lightbulb" class="flex-shrink-0"></i>
+                <p><strong>Tip:</strong> If actual performance matches the standards during the "Compare" phase, the management decision is often to "Do Nothing".</p>
+            </div>
+        </section>
+
+        <!-- TYPES SECTION -->
+        <section id="types" class="content-section max-w-4xl mx-auto hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Types of Control</h2>
+                <p class="text-slate-600 mt-2">Controls can be classified based on when they occur in the activity cycle.</p>
+            </header>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Feedforward -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-all transform hover:-translate-y-1 group">
+                    <div class="bg-blue-500 h-2 w-full"></div>
+                    <div class="p-6">
+                        <div class="bg-blue-100 w-12 h-12 rounded-lg flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            <i data-lucide="skip-forward" class="transform rotate-180"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Feedforward Control</h3>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-3">Before Activity</p>
+                        <p class="text-slate-600 text-sm">Prevents problems before they occur. Also known as "Pre-control". Focuses on inputs.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <span class="text-xs font-semibold text-slate-500">Example:</span>
+                            <p class="text-sm text-slate-700">Checking raw materials quality before production.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concurrent -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-all transform hover:-translate-y-1 group">
+                    <div class="bg-purple-500 h-2 w-full"></div>
+                    <div class="p-6">
+                        <div class="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                            <i data-lucide="play"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Concurrent Control</h3>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-3">During Activity</p>
+                        <p class="text-slate-600 text-sm">Takes place while the activity is in progress. Monitors ongoing operations to ensure they conform to standards.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <span class="text-xs font-semibold text-slate-500">Example:</span>
+                            <p class="text-sm text-slate-700">Real-time monitoring of a production line assembly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-all transform hover:-translate-y-1 group">
+                    <div class="bg-orange-500 h-2 w-full"></div>
+                    <div class="p-6">
+                        <div class="bg-orange-100 w-12 h-12 rounded-lg flex items-center justify-center text-orange-600 mb-4 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                            <i data-lucide="skip-back"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Feedback Control</h3>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-3">After Activity</p>
+                        <p class="text-slate-600 text-sm">Occurs after the activity is completed. Provides information for future corrective actions.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <span class="text-xs font-semibold text-slate-500">Example:</span>
+                            <p class="text-sm text-slate-700">Analyzing monthly financial statements or customer surveys.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYSTEMS SECTION -->
+        <section id="systems" class="content-section max-w-4xl mx-auto hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Organizational Control Systems</h2>
+                <p class="text-slate-600 mt-2">Essential components required for an effective control system.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-white border rounded-lg flex items-start gap-4">
+                    <div class="bg-indigo-100 p-2 rounded text-indigo-600"><i data-lucide="map"></i></div>
+                    <div>
+                        <h4 class="font-bold">Strategic Plan</h4>
+                        <p class="text-sm text-slate-600">The foundation. Without a plan, there is nothing to control against.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border rounded-lg flex items-start gap-4">
+                    <div class="bg-indigo-100 p-2 rounded text-indigo-600"><i data-lucide="trending-up"></i></div>
+                    <div>
+                        <h4 class="font-bold">Long-range Financial Plan</h4>
+                        <p class="text-sm text-slate-600">Financial projections covering a 3-5 year horizon.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border rounded-lg flex items-start gap-4">
+                    <div class="bg-indigo-100 p-2 rounded text-indigo-600"><i data-lucide="pie-chart"></i></div>
+                    <div>
+                        <h4 class="font-bold">Operating Budget</h4>
+                        <p class="text-sm text-slate-600">Specific financial plans for the upcoming fiscal year.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border rounded-lg flex items-start gap-4">
+                    <div class="bg-indigo-100 p-2 rounded text-indigo-600"><i data-lucide="users"></i></div>
+                    <div>
+                        <h4 class="font-bold">Performance Appraisals</h4>
+                        <p class="text-sm text-slate-600">Evaluating employee performance against established standards.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border rounded-lg flex items-start gap-4">
+                    <div class="bg-indigo-100 p-2 rounded text-indigo-600"><i data-lucide="bar-chart-2"></i></div>
+                    <div>
+                        <h4 class="font-bold">Statistical Reports</h4>
+                        <p class="text-sm text-slate-600">Data-driven reports on operations, sales, and quality.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border rounded-lg flex items-start gap-4">
+                    <div class="bg-indigo-100 p-2 rounded text-indigo-600"><i data-lucide="file-text"></i></div>
+                    <div>
+                        <h4 class="font-bold">Policies & Procedures</h4>
+                        <p class="text-sm text-slate-600">Standard operating procedures guiding daily behavior.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCIAL RATIOS SECTION -->
+        <section id="financial" class="content-section max-w-4xl mx-auto hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Strategic Control: Financial Ratios</h2>
+                <p class="text-slate-600 mt-2">Calculators for key financial metrics used in controlling.</p>
+            </header>
+
+            <!-- Tabs -->
+            <div class="flex space-x-4 border-b border-slate-200 mb-6 overflow-x-auto">
+                <button onclick="switchRatioTab('liquidity')" class="ratio-tab active-tab px-4 py-2 text-sm font-medium whitespace-nowrap" id="tab-liquidity">Liquidity</button>
+                <button onclick="switchRatioTab('leverage')" class="ratio-tab px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap" id="tab-leverage">Leverage</button>
+                <button onclick="switchRatioTab('activity')" class="ratio-tab px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap" id="tab-activity">Activity</button>
+                <button onclick="switchRatioTab('profitability')" class="ratio-tab px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap" id="tab-profitability">Profitability</button>
+            </div>
+
+            <!-- Calculators Container -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                
+                <!-- Liquidity -->
+                <div id="content-liquidity" class="ratio-content">
+                    <h3 class="text-lg font-bold mb-2">Liquidity Ratios</h3>
+                    <p class="text-sm text-slate-600 mb-4">Tests the company's ability to meet short-term obligations.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-700 mb-2">Current Ratio</h4>
+                            <p class="text-xs text-slate-500 mb-3">Formula: Current Assets / Current Liabilities</p>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-slate-500">Current Assets</label>
+                                <input type="number" id="cr-assets" class="w-full p-2 border rounded" placeholder="e.g. 50000">
+                                <label class="text-xs font-bold uppercase text-slate-500">Current Liabilities</label>
+                                <input type="number" id="cr-liabilities" class="w-full p-2 border rounded" placeholder="e.g. 25000">
+                                <button onclick="calcCurrentRatio()" class="w-full bg-blue-600 text-white p-2 rounded mt-2 hover:bg-blue-700">Calculate</button>
+                            </div>
+                            <div id="cr-result" class="mt-4 text-center font-bold text-xl text-slate-800">-</div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-700 mb-2">Acid-Test Ratio</h4>
+                            <p class="text-xs text-slate-500 mb-3">Formula: (Cash + AR + Securities) / Current Liabilities</p>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-slate-500">Cash + AR + Securities</label>
+                                <input type="number" id="at-assets" class="w-full p-2 border rounded" placeholder="e.g. 30000">
+                                <label class="text-xs font-bold uppercase text-slate-500">Current Liabilities</label>
+                                <input type="number" id="at-liabilities" class="w-full p-2 border rounded" placeholder="e.g. 25000">
+                                <button onclick="calcAcidTest()" class="w-full bg-blue-600 text-white p-2 rounded mt-2 hover:bg-blue-700">Calculate</button>
+                            </div>
+                            <div id="at-result" class="mt-4 text-center font-bold text-xl text-slate-800">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leverage -->
+                <div id="content-leverage" class="ratio-content hidden">
+                    <h3 class="text-lg font-bold mb-2">Leverage Ratios</h3>
+                    <p class="text-sm text-slate-600 mb-4">Determines if the company is using too much debt.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-700 mb-2">Debt-to-Equity</h4>
+                            <p class="text-xs text-slate-500 mb-3">Formula: Total Debt / Total Equity</p>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-slate-500">Total Debt</label>
+                                <input type="number" id="de-debt" class="w-full p-2 border rounded">
+                                <label class="text-xs font-bold uppercase text-slate-500">Total Equity</label>
+                                <input type="number" id="de-equity" class="w-full p-2 border rounded">
+                                <button onclick="calcDebtEquity()" class="w-full bg-purple-600 text-white p-2 rounded mt-2 hover:bg-purple-700">Calculate</button>
+                            </div>
+                            <div id="de-result" class="mt-4 text-center font-bold text-xl text-slate-800">-</div>
+                        </div>
+
+                         <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-700 mb-2">Times Interest Earned</h4>
+                            <p class="text-xs text-slate-500 mb-3">Formula: (Profit Before Tax + Interest) / Interest</p>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-slate-500">Profit Before Tax + Interest</label>
+                                <input type="number" id="tie-profit" class="w-full p-2 border rounded">
+                                <label class="text-xs font-bold uppercase text-slate-500">Interest Expense</label>
+                                <input type="number" id="tie-interest" class="w-full p-2 border rounded">
+                                <button onclick="calcTimesInterest()" class="w-full bg-purple-600 text-white p-2 rounded mt-2 hover:bg-purple-700">Calculate</button>
+                            </div>
+                            <div id="tie-result" class="mt-4 text-center font-bold text-xl text-slate-800">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity -->
+                <div id="content-activity" class="ratio-content hidden">
+                    <h3 class="text-lg font-bold mb-2">Activity Ratios</h3>
+                    <p class="text-sm text-slate-600 mb-4">Measures efficiency in using assets.</p>
+                     <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-700 mb-2">Inventory Turnover</h4>
+                            <p class="text-xs text-slate-500 mb-3">Formula: COGS / Average Inventory</p>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-slate-500">Cost of Goods Sold</label>
+                                <input type="number" id="it-cogs" class="w-full p-2 border rounded">
+                                <label class="text-xs font-bold uppercase text-slate-500">Average Inventory</label>
+                                <input type="number" id="it-inv" class="w-full p-2 border rounded">
+                                <button onclick="calcInvTurnover()" class="w-full bg-orange-600 text-white p-2 rounded mt-2 hover:bg-orange-700">Calculate</button>
+                            </div>
+                            <div id="it-result" class="mt-4 text-center font-bold text-xl text-slate-800">-</div>
+                        </div>
+                         <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-700 mb-2">Asset Turnover</h4>
+                            <p class="text-xs text-slate-500 mb-3">Formula: Net Sales / Total Assets</p>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase text-slate-500">Net Sales</label>
+                                <input type="number" id="aturn-sales" class="w-full p-2 border rounded">
+                                <label class="text-xs font-bold uppercase text-slate-500">Total Assets</label>
+                                <input type="number" id="aturn-assets" class="w-full p-2 border rounded">
+                                <button onclick="calcAssetTurnover()" class="w-full bg-orange-600 text-white p-2 rounded mt-2 hover:bg-orange-700">Calculate</button>
+                            </div>
+                            <div id="aturn-result" class="mt-4 text-center font-bold text-xl text-slate-800">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profitability -->
+                <div id="content-profitability" class="ratio-content hidden">
+                    <h3 class="text-lg font-bold mb-2">Profitability Ratios</h3>
+                    <p class="text-sm text-slate-600 mb-4">Measures income generation relative to assets/sales.</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-700 text-sm mb-2">Profit Margin</h4>
+                            <input type="number" id="pm-profit" placeholder="Net Profit" class="w-full p-2 border rounded text-sm mb-2">
+                            <input type="number" id="pm-sales" placeholder="Net Sales" class="w-full p-2 border rounded text-sm mb-2">
+                            <button onclick="calcProfitMargin()" class="w-full bg-green-600 text-white p-1 text-sm rounded hover:bg-green-700">Calc</button>
+                            <div id="pm-result" class="mt-2 text-center font-bold text-green-800">-</div>
+                        </div>
+                         <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-700 text-sm mb-2">Return on Assets</h4>
+                            <input type="number" id="roa-income" placeholder="Net Income" class="w-full p-2 border rounded text-sm mb-2">
+                            <input type="number" id="roa-assets" placeholder="Assets" class="w-full p-2 border rounded text-sm mb-2">
+                            <button onclick="calcROA()" class="w-full bg-green-600 text-white p-1 text-sm rounded hover:bg-green-700">Calc</button>
+                            <div id="roa-result" class="mt-2 text-center font-bold text-green-800">-</div>
+                        </div>
+                         <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-700 text-sm mb-2">Return on Equity</h4>
+                            <input type="number" id="roe-income" placeholder="Net Income" class="w-full p-2 border rounded text-sm mb-2">
+                            <input type="number" id="roe-equity" placeholder="Equity" class="w-full p-2 border rounded text-sm mb-2">
+                            <button onclick="calcROE()" class="w-full bg-green-600 text-white p-1 text-sm rounded hover:bg-green-700">Calc</button>
+                            <div id="roe-result" class="mt-2 text-center font-bold text-green-800">-</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROBLEMS SECTION -->
+        <section id="problems" class="content-section max-w-4xl mx-auto hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Identifying Control Problems</h2>
+                <p class="text-slate-600 mt-2">How do managers know if control is failing?</p>
+            </header>
+
+            <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-red-50 p-6 border-b border-red-100">
+                    <h3 class="text-red-800 font-bold text-lg flex items-center gap-2">
+                        <i data-lucide="alert-circle"></i> Warning Signs
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <p class="mb-4 text-slate-700">Kreitner mentions three approaches to identifying control problems:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">1</div>
+                            <div>
+                                <h4 class="font-bold">Executive Reality Check</h4>
+                                <p class="text-sm text-slate-600">Top managers going down to the "floor" to see operations firsthand.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">2</div>
+                            <div>
+                                <h4 class="font-bold">Comprehensive Internal Audit</h4>
+                                <p class="text-sm text-slate-600">Detailed examination of accounts and operations by internal staff.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">3</div>
+                            <div>
+                                <h4 class="font-bold">Checklist of Symptoms</h4>
+                                <p class="text-sm text-slate-600">Looking for specific indicators of inadequate control (e.g., unexplained decline in revenues, customer complaints, etc.).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navigation Logic
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const target = document.getElementById(id);
+            target.classList.remove('hidden');
+            target.classList.add('slide-in');
+
+            // Update Sidebar State
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-50', 'text-blue-700');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('nav-' + id);
+            activeBtn.classList.add('bg-blue-50', 'text-blue-700');
+            activeBtn.classList.remove('text-slate-600');
+
+            // Close mobile sidebar if open
+            if(window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('hidden');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            // Logic for mobile animation styles can be added here
+        }
+
+        // Process Step Logic
+        const stepData = {
+            1: { title: "Establish Standards", desc: "Setting performance objectives and standards. Targets should be defined clearly (e.g., 'Increase sales by 10%')." },
+            2: { title: "Measure Performance", desc: "Measuring actual performance using quantitative (data) or qualitative (observations) methods." },
+            3: { title: "Compare", desc: "Comparing actual performance to the objectives/standards. Determine the gap." },
+            4: { title: "Take Action", desc: "Taking necessary action based on results. If standards are met: do nothing. If not: correct the deviation." }
+        };
+
+        function setProcessStep(step) {
+            // Reset dots
+            for(let i=1; i<=4; i++) {
+                const dot = document.getElementById('step-dot-'+i);
+                if(i === step) {
+                    dot.classList.remove('bg-slate-200', 'text-slate-500');
+                    dot.classList.add('bg-blue-600', 'text-white');
+                } else {
+                    dot.classList.add('bg-slate-200', 'text-slate-500');
+                    dot.classList.remove('bg-blue-600', 'text-white');
+                }
+            }
+
+            // Update content
+            const contentDiv = document.getElementById('step-content');
+            contentDiv.innerHTML = `
+                <h3 class="text-xl font-bold text-blue-900 mb-2">${stepData[step].title}</h3>
+                <p class="text-slate-700">${stepData[step].desc}</p>
+            `;
+        }
+
+        // Ratio Tab Logic
+        function switchRatioTab(tabName) {
+            // Update Tab Styles
+            document.querySelectorAll('.ratio-tab').forEach(t => {
+                t.classList.remove('active-tab', 'text-blue-600');
+                t.classList.add('text-slate-500');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active-tab');
+            document.getElementById('tab-' + tabName).classList.remove('text-slate-500');
+
+            // Show Content
+            document.querySelectorAll('.ratio-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+        }
+
+        // Calculator Functions
+        function safeDiv(a, b) {
+            if (b == 0) return "Error";
+            return (a / b).toFixed(2);
+        }
+
+        function calcCurrentRatio() {
+            const a = parseFloat(document.getElementById('cr-assets').value) || 0;
+            const b = parseFloat(document.getElementById('cr-liabilities').value) || 0;
+            document.getElementById('cr-result').innerText = safeDiv(a, b);
+        }
+
+        function calcAcidTest() {
+            const a = parseFloat(document.getElementById('at-assets').value) || 0;
+            const b = parseFloat(document.getElementById('at-liabilities').value) || 0;
+            document.getElementById('at-result').innerText = safeDiv(a, b);
+        }
+
+        function calcDebtEquity() {
+            const a = parseFloat(document.getElementById('de-debt').value) || 0;
+            const b = parseFloat(document.getElementById('de-equity').value) || 0;
+            document.getElementById('de-result').innerText = safeDiv(a, b);
+        }
+        
+        function calcTimesInterest() {
+            const a = parseFloat(document.getElementById('tie-profit').value) || 0;
+            const b = parseFloat(document.getElementById('tie-interest').value) || 0;
+            document.getElementById('tie-result').innerText = safeDiv(a, b);
+        }
+
+        function calcInvTurnover() {
+            const a = parseFloat(document.getElementById('it-cogs').value) || 0;
+            const b = parseFloat(document.getElementById('it-inv').value) || 0;
+            document.getElementById('it-result').innerText = safeDiv(a, b);
+        }
+
+        function calcAssetTurnover() {
+             const a = parseFloat(document.getElementById('aturn-sales').value) || 0;
+            const b = parseFloat(document.getElementById('aturn-assets').value) || 0;
+            document.getElementById('aturn-result').innerText = safeDiv(a, b);
+        }
+
+        function calcProfitMargin() {
+             const a = parseFloat(document.getElementById('pm-profit').value) || 0;
+            const b = parseFloat(document.getElementById('pm-sales').value) || 0;
+            document.getElementById('pm-result').innerText = (safeDiv(a, b) * 100).toFixed(2) + '%';
+        }
+
+        function calcROA() {
+            const a = parseFloat(document.getElementById('roa-income').value) || 0;
+            const b = parseFloat(document.getElementById('roa-assets').value) || 0;
+            document.getElementById('roa-result').innerText = (safeDiv(a, b) * 100).toFixed(2) + '%';
+        }
+
+        function calcROE() {
+            const a = parseFloat(document.getElementById('roe-income').value) || 0;
+            const b = parseFloat(document.getElementById('roe-equity').value) || 0;
+            document.getElementById('roe-result').innerText = (safeDiv(a, b) * 100).toFixed(2) + '%';
+        }
+
+
+        // Initialize
+        setProcessStep(1);
+        showSection('intro'); // Ensure intro is shown first
+
+    </script>
+</body>
+</html>
